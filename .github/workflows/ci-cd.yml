@@ -53,18 +53,18 @@ jobs:
             sudo docker pull rizma/fullstack-app-backend:latest
             sudo docker pull rizma/fullstack-app-frontend:latest
 
-            sudo docker rm -f todoapp-backendcontainer
-            sudo docker rm -f todoapp-frontendcontainer
+            sudo docker rm -f backend_container
+            sudo docker rm -f frontend_container
 
             sudo docker run -d \
-              --name todoapp-backendcontainer \
+              --name backend_container \
               --network todoapp-network \
               -p 5001:5000 \
               -e MONGO_URI="$MONGO_URI" \
               rizma/fullstack-app-backend:latest
 
             sudo docker run -d \
-              --name todoapp-frontendcontainer \
+              --name frontend_container \
               --network todoapp-network \
               -p 80:80 \
               rizma/fullstack-app-frontend:latest
